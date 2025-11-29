@@ -1,60 +1,178 @@
-# Bulk Mailer (Django)
+# LinkIT (Django Web Application)
 
-Send personalized bulk emails using your own Gmail SMTP with templates and recipients from an Excel (.xlsx) or CSV file. Users can:
-- Create and save multiple templates with placeholders like `{{first_name}}`
-- Upload a contacts file with at least an `email` column
-- Enter their Gmail address and App Password to send emails
+LinkIT is a Django-based application that allows users to manage email templates, upload contact files, personalize messages using placeholders, and send emails securely using Gmail SMTP with App Password authentication.
 
-## Quickstart (Windows / PowerShell)
+This README provides complete setup instructions so anyone can clone the repository and run the project locally.
 
-1) Create and activate a virtual environment
-```
+---
+
+# 📁 Project File Structure
+
+A simplified version of the project structure for understanding:
+
+LinkIT/
+│
+├── linkit/ # Main Django project folder
+│ ├── pycache/
+│ ├── settings.py
+│ ├── urls.py
+│ ├── wsgi.py
+│ └── asgi.py
+│
+├── app/ # Main application folder
+│ ├── migrations/
+│ ├── templates/ # HTML templates
+│ ├── static/ # App-specific static files
+│ ├── views.py
+│ ├── models.py
+│ ├── forms.py
+│ └── urls.py
+│
+├── media/ # User-uploaded files (create manually)
+│
+├── static/ # Collected static files (create manually)
+│
+├── .env # Environment configuration file (create manually)
+├── .gitignore
+├── db.sqlite3 # Auto-created after migrations
+├── manage.py
+└── requirements.txt
+
+### 📝 The following items MUST be created manually after cloning:
+- `media/`
+- `static/`
+- `.env` file
+- `venv/` or `.venv/` (virtual environment)
+
+---
+
+# 🚀 Quickstart Guide (Windows / PowerShell)
+
+## 1. Create and Activate a Virtual Environment
+```bash
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-```
 
-2) Install dependencies
-```
+Install Dependencies
 pip install -r requirements.txt
-```
 
-3) Initialize the database
-```
+3. Create Required Folders
+
+These folders are ignored in Git and will not exist when you clone the project.
+
+Create media/:
+mkdir media
+
+Create static/:
+mkdir static
+
+4. Create Your .env File
+
+Inside the project root (same level as manage.py), create a file named:
+
+.env
+
+
+Add the following content:
+
+DEBUG=True
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
+
+
+Important:
+
+EMAIL_HOST_USER = your Gmail address
+
+EMAIL_HOST_PASSWORD = your Gmail App Password
+
+Do NOT use your regular Gmail password
+
+🔐 Gmail App Password Setup
+
+To use Gmail SMTP, you must create an App Password:
+
+Go to Google Account → Security
+
+Enable 2-Step Verification
+
+Go to App Passwords
+
+Generate a new password for Mail
+
+Use this 16-character code in your .env file
+
+🗄 Database Setup
+Step 1 — Run Migrations
 python manage.py makemigrations
 python manage.py migrate
-```
 
-4) (Optional) Create an admin user
-```
+Step 2 (Optional) — Create Superuser
 python manage.py createsuperuser
-```
 
-5) Run the dev server
-```
+▶️ Run the Development Server
 python manage.py runserver
-```
-Open http://127.0.0.1:8000/
-
-## Using Gmail SMTP (App Password)
-
-Do NOT use your normal Gmail password. You must enable 2‑Step Verification and create an App Password:
-1. Go to your Google Account → Security
-2. Enable 2‑Step Verification if not already
-3. Open “App passwords”, create a new one for Mail
-4. Copy the 16‑character password
-5. In “Send Bulk Emails” page, set:
-   - SMTP Host: `smtp.gmail.com`
-   - SMTP Port: `587`
-   - Use TLS: checked
-   - From: your Gmail address
-   - Password: the App Password
-
-## File Format
-- Supported: `.xlsx`, `.csv`
-- Must include a column named `email`
-- Any additional columns may be used in templates: e.g., `{{first_name}}`, `{{company}}`
-
-## Database
-SQLite is configured by default for simplicity (`db.sqlite3`). For production, switch to PostgreSQL by updating `DATABASES` in `bulkmailer/settings.py`.
 
 
+Open the application in your browser:
+
+http://127.0.0.1:8000/
+
+📁 Supported Contact File Formats
+
+You can upload:
+
+.xlsx
+
+.csv
+
+Your file must include:
+
+email
+
+
+You may add additional fields such as:
+
+first_name
+last_name
+company
+phone
+
+
+You can use these in templates:
+
+Hello {{first_name}}, welcome from {{company}}!
+
+🛠 Production Database (Optional)
+
+The default database is:
+
+SQLite (db.sqlite3)
+
+
+For production, switch to PostgreSQL by updating the DATABASES setting inside:
+
+linkit/settings.py
+
+🎉 You're All Set!
+
+This README includes:
+
+Complete setup instructions
+
+Environment file creation
+
+Required folder creation
+
+Gmail App Password setup
+
+File structure overview
+
+Database configuration
+
+Run instructions
+
+Happy coding 🚀
