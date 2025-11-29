@@ -48,7 +48,7 @@ LinkIT/
 
 # 🚀 Quickstart Guide (Windows / PowerShell)
 
-## 1. Create and Activate a Virtual Environment
+## Follow these steps
 ```bash
 py -m venv .venv
 .venv\Scripts\Activate.ps1
