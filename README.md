@@ -157,22 +157,7 @@ For production, switch to PostgreSQL by updating the DATABASES setting inside:
 
 linkit/settings.py
 
-🎉 You're All Set!
-
-This README includes:
-
-Complete setup instructions
-
-Environment file creation
-
-Required folder creation
-
-Gmail App Password setup
-
-File structure overview
-
-Database configuration
-
+ALL THE BEST🥳
 Run instructions
 
 Happy coding 🚀
