@@ -157,7 +157,7 @@ For production, switch to PostgreSQL by updating the DATABASES setting inside:
 
 linkit/settings.py
 
-ALL THE BEST🥳
 Run instructions
 
 Happy coding 🚀
+ALL THE BEST🥳
